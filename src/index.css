@@ -4,3 +4,106 @@
     --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --color-brand: #38bdf8;
 }
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: #050816;
+        background-image:
+            radial-gradient(ellipse 65% 45% at 15% 0%, rgba(56, 189, 248, 0.18), transparent 60%),
+            radial-gradient(ellipse 55% 40% at 85% 10%, rgba(168, 85, 247, 0.18), transparent 60%),
+            radial-gradient(ellipse 50% 45% at 50% 100%, rgba(16, 185, 129, 0.12), transparent 65%);
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+
+  dialog[open] {
+    animation: modal-pop 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gradient-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes aurora-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(18px, -12px) scale(1.06);
+  }
+}
+
+@keyframes pop-bounce {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: gradient-shimmer 6s ease-in-out infinite;
+}
+
+.animate-aurora {
+  animation: aurora-float 10s ease-in-out infinite;
+}
+
+.animate-pop {
+  animation: pop-bounce 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-shimmer,
+  .animate-aurora,
+  .animate-pop,
+  dialog[open] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/abouttab.tsx","./src/components/postcard.tsx","./src/components/postreadermodal.tsx","./src/components/projectstab.tsx","./src/data/posts.ts","./src/data/profile.ts","./src/data/projects.ts","./src/hooks/uselocalstorage.ts","./src/types/blog.ts"],"version":"5.9.3"}
