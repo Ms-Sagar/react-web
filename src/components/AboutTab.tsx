@@ -1,28 +1,52 @@
 import { useState } from 'react';
-import type { ProfileData } from '../types/blog';
+import type { ProfileData, Theme } from '../types/blog';
+import { themeConfig } from '../types/theme';
 
-const STAT_THEMES = [
-  'from-cyan-500/20 to-blue-500/10 border-cyan-400/30 text-cyan-200',
-  'from-fuchsia-500/20 to-violet-500/10 border-fuchsia-400/30 text-fuchsia-200',
-  'from-emerald-500/20 to-teal-500/10 border-emerald-400/30 text-emerald-200',
-  'from-amber-500/20 to-orange-500/10 border-amber-400/30 text-amber-200',
-];
+// Theme-aware stat themes
+const STAT_THEMES = {
+  dark: [
+    'from-cyan-500/20 to-blue-500/10 border-cyan-400/30 text-cyan-200',
+    'from-fuchsia-500/20 to-violet-500/10 border-fuchsia-400/30 text-fuchsia-200',
+    'from-emerald-500/20 to-teal-500/10 border-emerald-400/30 text-emerald-200',
+    'from-amber-500/20 to-orange-500/10 border-amber-400/30 text-amber-200',
+  ],
+  light: [
+    'from-cyan-600/20 to-blue-600/10 border-cyan-600/30 text-cyan-700',
+    'from-fuchsia-600/20 to-violet-600/10 border-fuchsia-600/30 text-fuchsia-700',
+    'from-emerald-600/20 to-teal-600/10 border-emerald-600/30 text-emerald-700',
+    'from-amber-600/20 to-orange-600/10 border-amber-600/30 text-amber-700',
+  ],
+};
 
-const SKILL_GROUP_ACCENTS = [
-  'border-cyan-400/25 hover:border-cyan-400/60',
-  'border-emerald-400/25 hover:border-emerald-400/60',
-  'border-fuchsia-400/25 hover:border-fuchsia-400/60',
-  'border-sky-400/25 hover:border-sky-400/60',
-  'border-amber-400/25 hover:border-amber-400/60',
-];
+const SKILL_GROUP_ACCENTS = {
+  dark: [
+    'border-cyan-400/25 hover:border-cyan-400/60',
+    'border-emerald-400/25 hover:border-emerald-400/60',
+    'border-fuchsia-400/25 hover:border-fuchsia-400/60',
+    'border-sky-400/25 hover:border-sky-400/60',
+    'border-amber-400/25 hover:border-amber-400/60',
+  ],
+  light: [
+    'border-cyan-600/25 hover:border-cyan-600/60',
+    'border-emerald-600/25 hover:border-emerald-600/60',
+    'border-fuchsia-600/25 hover:border-fuchsia-600/60',
+    'border-sky-600/25 hover:border-sky-600/60',
+    'border-amber-600/25 hover:border-amber-600/60',
+  ],
+};
 
 interface AboutTabProps {
   profile: ProfileData;
   onExploreProjects: () => void;
+  theme: Theme;
 }
 
-export function AboutTab({ profile, onExploreProjects }: AboutTabProps) {
+export function AboutTab({ profile, onExploreProjects, theme }: AboutTabProps) {
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
+  const currentTheme = theme;
+
+  const getStatTheme = (index: number) => STAT_THEMES[currentTheme][index % STAT_THEMES[currentTheme].length];
+  const getSkillAccent = (index: number) => SKILL_GROUP_ACCENTS[currentTheme][index % SKILL_GROUP_ACCENTS[currentTheme].length];
 
   return (
     <div className="animate-fade-up space-y-6">
@@ -32,7 +56,7 @@ export function AboutTab({ profile, onExploreProjects }: AboutTabProps) {
           <div
             key={stat.label}
             style={{ animationDelay: `${index * 80}ms` }}
-            className={`animate-fade-up rounded-2xl border bg-gradient-to-br p-5 shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 hover:-translate-y-1 ${STAT_THEMES[index % STAT_THEMES.length]}`}
+            className={`animate-fade-up rounded-2xl border bg-gradient-to-br p-5 shadow-lg backdrop-blur-md transition duration-200 hover:-translate-y-1 ${getStatTheme(index)}`}
           >
             <p className="text-3xl font-extrabold tracking-tight">
               {stat.value}
@@ -123,7 +147,7 @@ export function AboutTab({ profile, onExploreProjects }: AboutTabProps) {
             <article
               key={group.category}
               style={{ animationDelay: `${index * 70}ms` }}
-              className={`animate-fade-up rounded-2xl border bg-slate-900/65 p-5 shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 ${SKILL_GROUP_ACCENTS[index % SKILL_GROUP_ACCENTS.length]}`}
+              className={`animate-fade-up rounded-2xl border bg-slate-900/65 p-5 shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 ${getSkillAccent(index)}`}
             >
               <h3 className="text-sm font-semibold text-white">
                 {group.category}
