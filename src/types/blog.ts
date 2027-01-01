@@ -1,13 +1,9 @@
-import type { Theme } from './theme';
-
 export interface BlogComment {
   id: string;
   author: string;
   text: string;
   createdAt: string;
 }
-
-export type DateFilter = 'all' | 'today' | 'week' | 'month' | 'year';
 
 export type BlogTag =
   | 'React'
